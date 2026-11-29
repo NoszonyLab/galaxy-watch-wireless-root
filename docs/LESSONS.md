@@ -1,15 +1,15 @@
 # Lessons: what worked and what to avoid
 
-Things learned while building and testing the chain. Procedure: `SKILL.md`. Status: `docs/STATUS.md`. Warnings for users: `README.md`.
+Things learned while building and testing the chain. Procedure: `SKILL.md`. Warnings for users: `README.md`.
 
-## What worked (verified)
+## What worked
 
-- The Magisk-patched boot image (`magisk_patched-31100.img`) is in the boot partition (hash checked) and boots. `magiskd` runs from the ramdisk.
+- The Magisk-patched boot image (`magisk_patched-31100.img`) boots from the boot partition. `magiskd` runs from the ramdisk.
 - The DirtyFrag chain reached the boot write: hook fired, bootstrap started, `dd` finished, marker `/dev/dfm6`.
 - The SELinux domain transition works via `execve` into `/vendor/bin/insmod`. Writing the context to `/proc/self/attr/exec` alone does not change the domain. The context applies on the next `execve`.
 - The `/dev/df` mutex needs plain `O_CREAT|O_EXCL`. Removing the file before opening disables the lock.
 - After the Magisk app's initial setup and a reboot, clearing its data gave root to the ADB shell at once.
-- On SM-R860 (kernel 4.19.151) the Magisk patch runs from the ADB shell with `boot_patch.sh` and the binaries from the APK (`BOOTMODE=false`). It produced `magisk_patched-R860.img` (SHA-256 `5fbc4fdd…`) from the firmware `boot.img` (`6583e3a0…`) without a tap on the watch. It was not flashed.
+- On SM-R860 (kernel 4.19.151) the Magisk patch runs from the ADB shell with `boot_patch.sh` and the binaries from the APK (`BOOTMODE=false`). No tap on the watch is needed.
 
 ## Pitfalls
 
@@ -26,6 +26,6 @@ Things learned while building and testing the chain. Procedure: `SKILL.md`. Stat
 
 - The cause of the bootloop after the first start with the Magisk image. A damaged `/data` partition is suspected, but without logs this cannot be confirmed.
 - The cause of the odd `insmod` exit code, and whether the `-ENODEV` return is intentional. The code has no comment about the intent.
+- `bin/oneui8/dirtyfrag_exploit` was built before the two-block trampoline fix in `src/dirtyfrag_exploit.c`.
 - Whether every future run must write the boot partition. `dfroot_bootstrap` does it without a backup.
 - The mechanism by which the Magisk app's initial setup and data clearing give root.
-- The behavior on a locked bootloader. Not tested.

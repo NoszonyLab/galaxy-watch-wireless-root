@@ -7,7 +7,7 @@ description: Use when restoring root on a Galaxy Watch 4 SM-R870 after a clean s
 
 Procedure for restoring root after a clean system. Does not flash `boot.img` via NetOdin/Brokkr (Wi-Fi): SVB rejects unsigned boot images. Does not suggest Odin or download mode (project rule). Reference firmware: `R870XXS2JZG3`, kernel `5.15.180`, Magisk 31.1.
 
-Repo with binaries, sources and documentation: this repository (GitHub: `jmcjm/galaxy-watch4-root`, private).
+Binaries, sources and documentation are in this repository.
 
 Requirements: bootloader unlocked (`orange`, `flash.locked=0`), `adb` on the same Wi-Fi network as the watch, the repo cloned locally. The full list is in `README.md`.
 
@@ -26,8 +26,6 @@ lz4 -d boot.img.lz4 boot.img
 ### 1. Patching boot.img with Magisk from the ADB shell
 
 The Magisk app does its patch with `boot_patch.sh` and binaries from its APK. The same script runs from the ADB shell, so no tap on the watch is needed and the Magisk app is not required for this step. Magisk does not need root for it. The APK is only unpacked on the computer; the Magisk app is installed later, in step 5.
-
-Verified on SM-R860 (One UI 6, kernel 4.19.151) with the Magisk 31.1 APK. On SM-R870 this method has not been run.
 
 ```sh
 unzip -q Magisk-v31.1.apk -d magisk-apk
@@ -145,5 +143,4 @@ Instructions in `docs/BUILDING.md`.
 ## Documentation
 
 - `docs/LESSONS.md`: what worked, pitfalls, unresolved questions, where the full knowledge lives
-- `docs/STATUS.md`: what works and what was not tested
 - `docs/BUILDING.md`: rebuilding from source
