@@ -145,5 +145,5 @@ Instructions in `docs/BUILDING.md`.
 ## Documentation
 
 - `docs/LESSONS.md`: what worked, pitfalls, unresolved questions, where the full knowledge lives
-- `docs/STATUS.md`: verified state, versions and artifact hashes
+- `docs/STATUS.md`: what works and what was not tested
 - `docs/BUILDING.md`: rebuilding from source

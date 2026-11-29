@@ -1,6 +1,6 @@
 # Lessons: what worked and what to avoid
 
-Things learned while building and testing the chain. Procedure: `SKILL.md`. Verified state and artifact hashes: `docs/STATUS.md`. Warnings for users: `README.md`.
+Things learned while building and testing the chain. Procedure: `SKILL.md`. Status: `docs/STATUS.md`. Warnings for users: `README.md`.
 
 ## What worked (verified)
 

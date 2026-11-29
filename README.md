@@ -15,7 +15,7 @@ Verified on an SM-R870, build `BP2A.250325.020.R870XXS2JZG3`, kernel `5.15.180-3
 
 ![Root shell on the watch: id reports uid 0, and pfetch runs as root](docs/img/root-shell-pfetch.png)
 
-Verified values and artifact hashes are in `docs/STATUS.md`. Pitfalls and open questions are in `docs/LESSONS.md`.
+Details are in `docs/STATUS.md`. Pitfalls and open questions are in `docs/LESSONS.md`.
 
 ## Requirements
 
@@ -37,7 +37,7 @@ The step-by-step procedure with commands is in `SKILL.md`.
 | `src/` | Sources: the ARM32 shellcode, the exploit, the ARM64 kernel module, `DirtyFragSetup.java`, `splicehelper.c` and the bootstrap script |
 | `apk/` | `gw4-adb-keeper.apk`: enables wireless debugging after boot. It needs `WRITE_SECURE_SETTINGS`, granted with `pm grant` |
 | `adbkeeper/` | Sources of the adbkeeper APK and `build.sh`, which builds it from `ANDROID_SDK`. See `docs/BUILDING.md` |
-| `docs/STATUS.md` | Verified state, versions and artifact hashes |
+| `docs/STATUS.md` | What works and what was not tested |
 | `docs/LESSONS.md` | What worked, pitfalls, unresolved questions and where the full knowledge lives |
 | `docs/BUILDING.md` | Rebuilding from source, needed after a firmware change |
 | `SKILL.md` | The step-by-step procedure, in the form used by the Claude Code skill |
