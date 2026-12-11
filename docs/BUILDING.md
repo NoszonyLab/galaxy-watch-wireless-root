@@ -10,7 +10,7 @@ Set these variables first, pointing them at your own installations:
 export ANDROID_SDK=/path/to/android-sdk            # SDK root, with platforms/ and build-tools/
 export NDK_HOME=/path/to/android-ndk-r29           # Android NDK r29
 export KERNEL_TC=/path/to/clang-toolchain/bin      # clang toolchain for the arm64 kernel module
-export KDIR=/path/to/kernel-5.15.180               # kernel source tree for the firmware version
+export KDIR=/path/to/kernel-5.15.180               # kernel source tree for the watch model, see KDIR below
 ```
 
 What each one needs:
@@ -18,7 +18,7 @@ What each one needs:
 - `ANDROID_SDK`: platform `android-34` (for `android.jar`) and build-tools `35.0.0` (for `d8`).
 - `NDK_HOME`: NDK r29 (for the ARM32 clang).
 - `KERNEL_TC`: the clang toolchain used to build the kernel (AOSP clang r450784e).
-- `KDIR`: the kernel source tree for the firmware, with `autoconf.h` as described below.
+- `KDIR`: the kernel source tree for the firmware, with `autoconf.h` as described below. The release string must match the watch: `5.15.180-33003255-abR870XXS2JZG3` for SM-R870, `5.15.180-33003255-abR860XXS2JZG3` for SM-R860. The KO's vermagic contains this string, which is why the two KO files differ.
 
 ## classes.dex (DirtyFragSetup)
 
@@ -78,9 +78,11 @@ Check the vermagic of the result before using it. It must name the target watch,
 strings bin/oneui8-r870/dfroot_w4.ko | grep vermagic
 ```
 
-`Module.symvers.watch4` contains the symbol CRCs extracted from vmlinux. For a new firmware, extract them again.
+`Module.symvers.watch4` contains the symbol CRCs extracted from vmlinux. For a new firmware, extract them again. The file in `src/` comes from the `R870XXS2JZG3` vmlinux (see `LICENSE.md`). The repository does not record which vmlinux the SM-R860 KO was built against, so for SM-R860 check the CRCs against the `R860XXS2JZG3` vmlinux or extract them again.
 
 ## After a firmware change
+
+Do this separately for SM-R870 and SM-R860. Each has its own package, kernel release string and KO.
 
 1. Extract `boot.img` from the new package and the new `vmlinux` from the kernel
 2. Check `CONFIG_*` in the new `/proc/config.gz` (struct module layout)

@@ -44,7 +44,7 @@ The step-by-step procedure with commands is in `SKILL.md`.
 
 ## Rebuilding
 
-The binaries work only with the firmware they were built for. After a firmware change, follow `docs/BUILDING.md`.
+Each watch has its own set: `bin/oneui8-r870/` for `R870XXS2JZG3`, `bin/oneui8-r860/` for `R860XXS2JZG3`. The binaries work only with the firmware they were built for. After a firmware change, follow `docs/BUILDING.md`.
 
 ## Credits
 

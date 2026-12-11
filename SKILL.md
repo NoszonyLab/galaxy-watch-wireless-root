@@ -1,11 +1,11 @@
 ---
 name: gw4-root
-description: Use when restoring root on a Galaxy Watch 4 SM-R870 after a clean system install — firmware download, boot.img extraction, Magisk patching, the DirtyFrag v6 exploit chain, factory reset and Magisk setup. Also for debugging exploit, marker, bootstrap and SELinux problems on the watch.
+description: Use when restoring root on a Galaxy Watch 4 SM-R870 or SM-R860 after a clean system install — firmware download, boot.img extraction, Magisk patching, the DirtyFrag v6 exploit chain, factory reset and Magisk setup. Also for debugging exploit, marker, bootstrap and SELinux problems on the watch.
 ---
 
-# Root Galaxy Watch 4 (SM-R870)
+# Root Galaxy Watch 4 (SM-R870, SM-R860)
 
-Procedure for restoring root after a clean system. Does not flash `boot.img` via NetOdin/Brokkr (Wi-Fi): SVB rejects unsigned boot images. Does not suggest Odin or download mode (project rule). Reference firmware: `R870XXS2JZG3`, kernel `5.15.180`, Magisk 31.1.
+Procedure for restoring root after a clean system. Does not flash `boot.img` via NetOdin/Brokkr (Wi-Fi): SVB rejects unsigned boot images. Does not suggest Odin or download mode (project rule). Reference firmware: `R870XXS2JZG3` (SM-R870, kernel `5.15.180-33003255-abR870XXS2JZG3`) or `R860XXS2JZG3` (SM-R860, kernel `5.15.180-33003255-abR860XXS2JZG3`), Magisk 31.1.
 
 Binaries, sources and documentation are in this repository.
 
@@ -15,12 +15,13 @@ Requirements: bootloader unlocked (`orange`, `flash.locked=0`), `adb` on the sam
 
 ### 0. Firmware and boot.img
 
-Download the SM-R870 firmware from samfw.com (region XEO, version `R870XXS2JZG3`).
+Download the firmware for your watch from samfw.com (region XEO): SM-R870 `R870XXS2JZG3`, or SM-R860 `R860XXS2JZG3`. The commands below show the SM-R870 file names. For SM-R860, extract `boot.img` from the `R860XXS2JZG3` package.
 
 ```sh
 tar -xf AP_R870XXS2JZG3_*.tar.md5 boot.img.lz4
 lz4 -d boot.img.lz4 boot.img
-# SHA-256 stock: 026bf467bfba1634ee552939abe5a4067966afa22d3a59085e89fa57059e9828
+# SHA-256 stock, SM-R870 (R870XXS2JZG3): 026bf467bfba1634ee552939abe5a4067966afa22d3a59085e89fa57059e9828
+# SHA-256 stock, SM-R860 (R860XXS2JZG3): not recorded in this repository
 ```
 
 ### 1. Patching boot.img with Magisk from the ADB shell
@@ -46,7 +47,7 @@ adb push magisk-boot.img /data/local/tmp/magisk-boot.img
 
 The GUI route still works: Magisk → Install → Patch firmware / image → `boot.img` on the watch, then `adb pull /sdcard/Download/magisk_patched-*.img magisk-boot.img`.
 
-A saved `magisk-boot.img` from the same firmware version can be reused.
+A saved `magisk-boot.img` from the same model and firmware version can be reused. A boot image patched for one watch does not go on the other.
 
 ### 2. Uploading the exploit chain
 
