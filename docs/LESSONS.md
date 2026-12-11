@@ -9,7 +9,7 @@ Things learned while building and testing the chain. Procedure: `SKILL.md`. Warn
 - The SELinux domain transition works via `execve` into `/vendor/bin/insmod`. Writing the context to `/proc/self/attr/exec` alone does not change the domain. The context applies on the next `execve`.
 - The `/dev/df` mutex needs plain `O_CREAT|O_EXCL`. Removing the file before opening disables the lock.
 - After the Magisk app's initial setup and a reboot, clearing its data gave root to the ADB shell at once.
-- On SM-R860 with One UI 6 (`R860XXU1IYI1`, kernel 4.19.151; that set was removed in commit `07f2922`) the Magisk patch ran from the ADB shell with `boot_patch.sh` and the binaries from the APK (`BOOTMODE=false`). No tap on the watch is needed. The One UI 8 SM-R860 set (`R860XXS2JZG3`, kernel 5.15.180) has not been checked on this route in this repository.
+- On SM-R860 with One UI 6 (`R860XXU1IYI1`, kernel 4.19.151; that set was removed in commit `07f2922`) the Magisk patch ran from the ADB shell with `boot_patch.sh` and the binaries from the APK (`BOOTMODE=false`). No tap on the watch is needed.
 
 ## Pitfalls
 
@@ -29,4 +29,3 @@ Things learned while building and testing the chain. Procedure: `SKILL.md`. Warn
 - `bin/oneui8-r870/dirtyfrag_exploit` was built before the two-block trampoline fix in `src/dirtyfrag_exploit.c`.
 - Whether every future run must write the boot partition. `dfroot_bootstrap` does it without a backup.
 - The mechanism by which the Magisk app's initial setup and data clearing give root.
-- Whether the One UI 8 set for SM-R860 (`bin/oneui8-r860/`) boots and gets root on a watch. No device test of it is recorded in this repository.

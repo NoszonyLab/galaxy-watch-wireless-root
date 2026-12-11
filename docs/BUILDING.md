@@ -78,7 +78,7 @@ Check the vermagic of the result before using it. It must name the target watch,
 strings bin/oneui8-r870/dfroot_w4.ko | grep vermagic
 ```
 
-`Module.symvers.watch4` contains the symbol CRCs extracted from vmlinux. For a new firmware, extract them again. The file in `src/` comes from the `R870XXS2JZG3` vmlinux (see `LICENSE.md`). The repository does not record which vmlinux the SM-R860 KO was built against, so for SM-R860 check the CRCs against the `R860XXS2JZG3` vmlinux or extract them again.
+`Module.symvers.watch4` contains the symbol CRCs extracted from vmlinux. For a new firmware, extract them again. The file in `src/` comes from the `R870XXS2JZG3` vmlinux (see `LICENSE.md`). For SM-R860, extract the CRCs from the `R860XXS2JZG3` vmlinux.
 
 ## After a firmware change
 

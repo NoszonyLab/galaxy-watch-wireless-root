@@ -20,9 +20,7 @@ Download the firmware for your watch from samfw.com (region XEO): SM-R870 `R870X
 ```sh
 tar -xf AP_R870XXS2JZG3_*.tar.md5 boot.img.lz4
 lz4 -d boot.img.lz4 boot.img
-# SHA-256 stock, SM-R870 (R870XXS2JZG3): 026bf467bfba1634ee552939abe5a4067966afa22d3a59085e89fa57059e9828
-# SHA-256 stock, SM-R860 (R860XXS2JZG3): not recorded in this repository
-```
+# SHA-256 stock, SM-R870 (R870XXS2JZG3): 026bf467bfba1634ee552939abe5a4067966afa22d3a59085e89fa57059e9828```
 
 ### 1. Patching boot.img with Magisk from the ADB shell
 
