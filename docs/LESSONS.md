@@ -26,6 +26,6 @@ Things learned while building and testing the chain. Procedure: `SKILL.md`. Warn
 
 - The cause of the bootloop after the first start with the Magisk image. A damaged `/data` partition is suspected, but without logs this cannot be confirmed.
 - The cause of the odd `insmod` exit code, and whether the `-ENODEV` return is intentional. The code has no comment about the intent.
-- `bin/oneui8/dirtyfrag_exploit` was built before the two-block trampoline fix in `src/dirtyfrag_exploit.c`.
+- `bin/oneui8-r870/dirtyfrag_exploit` was built before the two-block trampoline fix in `src/dirtyfrag_exploit.c`.
 - Whether every future run must write the boot partition. `dfroot_bootstrap` does it without a backup.
 - The mechanism by which the Magisk app's initial setup and data clearing give root.

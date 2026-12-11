@@ -51,15 +51,17 @@ A saved `magisk-boot.img` from the same firmware version can be reused.
 ### 2. Uploading the exploit chain
 
 ```sh
-# run from the repository root
-adb push bin/oneui8/dirtyfrag_exploit /data/local/tmp/
-adb push bin/oneui8/df_shellcode.bin  /data/local/tmp/
-adb push bin/oneui8/dfroot_w4.ko      /data/local/tmp/dfroot.ko
-adb push bin/oneui8/dfroot_bootstrap  /data/local/tmp/
-adb push bin/oneui8/classes.dex       /data/local/tmp/
-adb push bin/oneui8/splicehelper      /data/local/tmp/
+# run from the repository root (SM-R870; for SM-R860 use bin/oneui8-r860/ everywhere below)
+adb push bin/oneui8-r870/dirtyfrag_exploit /data/local/tmp/
+adb push bin/oneui8-r870/df_shellcode.bin  /data/local/tmp/
+adb push bin/oneui8-r870/dfroot_w4.ko      /data/local/tmp/dfroot.ko
+adb push bin/oneui8-r870/dfroot_bootstrap  /data/local/tmp/
+adb push bin/oneui8-r870/classes.dex       /data/local/tmp/
+adb push bin/oneui8-r870/splicehelper      /data/local/tmp/
 adb shell chmod 755 /data/local/tmp/dirtyfrag_exploit /data/local/tmp/dfroot_bootstrap /data/local/tmp/splicehelper
 ```
+
+The KO is model-specific: its vermagic names the watch (`strings bin/oneui8-r870/dfroot_w4.ko | grep vermagic` shows `R870XXS2JZG3`). Push the set from the folder that matches the watch and the firmware from step 0.
 
 ### 3. Exploit
 
