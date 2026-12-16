@@ -1,11 +1,11 @@
 ---
 name: gw4-root
-description: Use when restoring root on a Galaxy Watch 4 SM-R870 or SM-R860 after a clean system install — firmware download, boot.img extraction, Magisk patching, the DirtyFrag v6 exploit chain, factory reset and Magisk setup. Also for debugging exploit, marker, bootstrap and SELinux problems on the watch.
+description: Use when restoring root on a Galaxy Watch 4 SM-R870, SM-R860, or SM-R890 after a clean system install — firmware download, boot.img extraction, Magisk patching, the DirtyFrag v6 exploit chain, factory reset and Magisk setup. Also for debugging exploit, marker, bootstrap and SELinux problems on the watch.
 ---
 
-# Root Galaxy Watch 4 (SM-R870, SM-R860)
+# Root Galaxy Watch 4 (SM-R870, SM-R860, SM-R890)
 
-Procedure for restoring root after a clean system. Does not flash `boot.img` via NetOdin/Brokkr (Wi-Fi): SVB rejects unsigned boot images. Does not suggest Odin or download mode (project rule). Reference firmware: `R870XXS2JZG3` (SM-R870, kernel `5.15.180-33003255-abR870XXS2JZG3`) or `R860XXS2JZG3` (SM-R860, kernel `5.15.180-33003255-abR860XXS2JZG3`), Magisk 31.1.
+Procedure for restoring root after a clean system. Does not flash `boot.img` via NetOdin/Brokkr (Wi-Fi): SVB rejects unsigned boot images. Does not suggest Odin or download mode (project rule). Reference firmware: `R870XXS2JZG3` (SM-R870, kernel `5.15.180-33003255-abR870XXS2JZG3`), `R860XXS2JZG3` (SM-R860, kernel `5.15.180-33003255-abR860XXS2JZG3`), or `R890XXS2JZG3` (SM-R890, kernel `5.15.180-33003255-abR890XXS2JZG3`), Magisk 31.1.
 
 Binaries, sources and documentation are in this repository.
 
@@ -15,7 +15,7 @@ Requirements: bootloader unlocked (`orange`, `flash.locked=0`), `adb` on the sam
 
 ### 0. Firmware and boot.img
 
-Download the firmware for your watch from samfw.com (region XEO): SM-R870 `R870XXS2JZG3`, or SM-R860 `R860XXS2JZG3`. The commands below show the SM-R870 file names. For SM-R860, extract `boot.img` from the `R860XXS2JZG3` package.
+Download the firmware for your watch from samfw.com (region XEO): SM-R870 `R870XXS2JZG3`, SM-R860 `R860XXS2JZG3`, or SM-R890 `R890XXS2JZG3`. The commands below show the SM-R870 file names. For SM-R860 or SM-R890, extract `boot.img` from the matching package.
 
 ```sh
 tar -xf AP_R870XXS2JZG3_*.tar.md5 boot.img.lz4
@@ -50,7 +50,7 @@ A saved `magisk-boot.img` from the same model and firmware version can be reused
 ### 2. Uploading the exploit chain
 
 ```sh
-# run from the repository root (SM-R870; for SM-R860 use bin/oneui8-r860/ everywhere below)
+# run from the repository root (SM-R870; use bin/oneui8-r860/ for SM-R860 or bin/oneui8-r890/ for SM-R890)
 adb push bin/oneui8-r870/dirtyfrag_exploit /data/local/tmp/
 adb push bin/oneui8-r870/df_shellcode.bin  /data/local/tmp/
 adb push bin/oneui8-r870/dfroot_w4.ko      /data/local/tmp/dfroot.ko

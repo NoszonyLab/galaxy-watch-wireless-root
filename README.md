@@ -1,6 +1,6 @@
-# Galaxy Watch 4 (SM-R870, SM-R860): root via DirtyFrag and Magisk
+# Galaxy Watch 4 (SM-R870, SM-R860, SM-R890): root via DirtyFrag and Magisk
 
-Notes, binaries and sources for rooting a Samsung Galaxy Watch 4 on One UI 8 Watch: SM-R870 (`R870XXS2JZG3`) and SM-R860 (`R860XXS2JZG3`).
+Notes, binaries and sources for rooting a Samsung Galaxy Watch 4 on One UI 8 Watch: SM-R870 (`R870XXS2JZG3`), SM-R860 (`R860XXS2JZG3`), and SM-R890 (`R890XXS2JZG3`).
 
 The root path uses a kernel page-cache write primitive (DirtyFrag, CVE-2026-43284) to load a small kernel module. The module's bootstrap writes a Magisk-patched boot image to the boot partition, and Magisk then provides root.
 
@@ -12,7 +12,7 @@ Pitfalls and open questions are in `docs/LESSONS.md`.
 
 ## Requirements
 
-- Samsung Galaxy Watch 4: SM-R870 on firmware `R870XXS2JZG3` or SM-R860 on `R860XXS2JZG3`. The binaries here match only these builds.
+- Samsung Galaxy Watch 4: SM-R870 on firmware `R870XXS2JZG3`, SM-R860 on `R860XXS2JZG3`, or SM-R890 on `R890XXS2JZG3`. The binaries here match only these builds.
 - An unlocked bootloader.
 - A computer with `adb` (Android platform-tools) on the same Wi-Fi network as the watch, with wireless debugging enabled on the watch.
 - The Magisk 31.1 APK (version code 31100) from <https://github.com/topjohnwu/Magisk/releases>. It is not included in this repository.
@@ -27,6 +27,7 @@ The step-by-step procedure with commands is in `SKILL.md`.
 |---|---|
 | `bin/oneui8-r870/` | Prebuilt chain set for SM-R870 on One UI 8 (`R870XXS2JZG3`, kernel `5.15.180-33003255-abR870XXS2JZG3`): shellcode v6, KO built against 5.15. Only the KO differs from `bin/oneui8-r860/` |
 | `bin/oneui8-r860/` | Same chain set for SM-R860 on One UI 8 (`R860XXS2JZG3`, kernel `5.15.180-33003255-abR860XXS2JZG3`). Userland `libc++.so` and `libbinderdebug.so` are identical to SM-R870 JZG3. Only the KO differs: its vermagic names R860 |
+| `bin/oneui8-r890/` | Same chain set for SM-R890 on One UI 8 (`R890XXS2JZG3`, kernel `5.15.180-33003255-abR890XXS2JZG3`). Only the KO differs: its vermagic names R890 |
 | `src/` | Sources: the ARM32 shellcode, the exploit, the ARM64 kernel module, `DirtyFragSetup.java`, `splicehelper.c` and the bootstrap script |
 | `apk/` | `gw4-adb-keeper.apk`: enables wireless debugging after boot. It needs `WRITE_SECURE_SETTINGS`, granted with `pm grant` |
 | `adbkeeper/` | Sources of the adbkeeper APK and `build.sh`, which builds it from `ANDROID_SDK`. See `docs/BUILDING.md` |
@@ -44,7 +45,7 @@ The step-by-step procedure with commands is in `SKILL.md`.
 
 ## Rebuilding
 
-Each watch has its own set: `bin/oneui8-r870/` for `R870XXS2JZG3`, `bin/oneui8-r860/` for `R860XXS2JZG3`. The binaries work only with the firmware they were built for. After a firmware change, follow `docs/BUILDING.md`.
+Each watch has its own set: `bin/oneui8-r870/` for `R870XXS2JZG3`, `bin/oneui8-r860/` for `R860XXS2JZG3`, `bin/oneui8-r890/` for `R890XXS2JZG3`. The binaries work only with the firmware they were built for. After a firmware change, follow `docs/BUILDING.md`.
 
 ## Credits
 
