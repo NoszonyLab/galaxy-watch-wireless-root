@@ -1,6 +1,6 @@
 # Rebuilding from source
 
-A rebuild is only needed after a firmware version change (new kernel = new struct module layout, new symbol CRCs). With the same firmware version, the binaries in `bin/oneui8-r870/` (SM-R870) or `bin/oneui8-r860/` (SM-R860) work. The commands below write to `bin/oneui8-r870/`.
+A rebuild is only needed after a firmware version change (new kernel = new struct module layout, new symbol CRCs). With the same firmware version, the binaries in `bin/oneui8-r870/` (SM-R870), `bin/oneui8-r860/` (SM-R860), `bin/oneui8-r890/` (SM-R890), or `bin/oneui8-r895/` (SM-R895F) work. The commands below write to `bin/oneui8-r870/`.
 
 ## Environment
 
@@ -18,7 +18,8 @@ What each one needs:
 - `ANDROID_SDK`: platform `android-34` (for `android.jar`) and build-tools `35.0.0` (for `d8`).
 - `NDK_HOME`: NDK r29 (for the ARM32 clang).
 - `KERNEL_TC`: the clang toolchain used to build the kernel (AOSP clang r450784e).
-- `KDIR`: the kernel source tree for the firmware, with `autoconf.h` as described below. The release string must match the watch: `5.15.180-33003255-abR870XXS2JZG3` for SM-R870, `5.15.180-33003255-abR860XXS2JZG3` for SM-R860. The KO's vermagic contains this string, which is why the two KO files differ.
+- `KDIR`: the kernel source tree for the firmware, with `autoconf.h` as described below. The release string must match the watch: `5.15.180-33003255-abR870XXS2JZG3` for SM-R870, `5.15.180-33003255-abR860XXS2JZG3` for SM-R860, `5.15.180-33003255-abR890XXS2JZG3` for SM-R890, or `5.15.180-33003255-abR895FXXS2JZG3` for SM-R895F. The KO's vermagic contains this string, which is why the KO files differ.
+  - For **SM-R895F (`R895FXXS2JZG3`)**: Samsung OSRC distributes `JZG3` as an overlay (`R865FXXS2JZE1_kernel.tar.gz`) on top of the `R865FXXU1JYL6` base (`SM-R865F_EUR_Opensource.zip`) and `SM-R895F_EUR_Opensource_R895FXXU1JYL6_diff.zip`. Configure with `s5e5515-wiseulue_defconfig`, set `CONFIG_LOCALVERSION="-33003255-abR895FXXS2JZG3"`, `touch .scmversion` (to prevent a trailing `+` in `UTS_RELEASE`), and run `make modules_prepare`.
 
 ## classes.dex (DirtyFragSetup)
 
@@ -72,7 +73,7 @@ PATH="$TC:$PATH" make -C "$KDIR" M="$MDIR" \
 cp src/dfroot_w4.ko bin/oneui8-r870/
 ```
 
-Check the vermagic of the result before using it. It must name the target watch, `R870XXS2JZG3` or `R860XXS2JZG3`:
+Check the vermagic of the result before using it. It must name the target watch, `R870XXS2JZG3`, `R860XXS2JZG3`, `R890XXS2JZG3`, or `R895FXXS2JZG3`:
 
 ```sh
 strings bin/oneui8-r870/dfroot_w4.ko | grep vermagic
@@ -82,7 +83,7 @@ strings bin/oneui8-r870/dfroot_w4.ko | grep vermagic
 
 ## After a firmware change
 
-Do this separately for SM-R870 and SM-R860. Each has its own package, kernel release string and KO.
+Do this separately for SM-R870, SM-R860, and SM-R890. Each has its own package, kernel release string and KO.
 
 1. Extract `boot.img` from the new package and the new `vmlinux` from the kernel
 2. Check `CONFIG_*` in the new `/proc/config.gz` (struct module layout)

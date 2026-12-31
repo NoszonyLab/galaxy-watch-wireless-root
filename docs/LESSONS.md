@@ -10,8 +10,12 @@ Things learned while building and testing the chain. Procedure: `SKILL.md`. Warn
 - The `/dev/df` mutex needs plain `O_CREAT|O_EXCL`. Removing the file before opening disables the lock.
 - After the Magisk app's initial setup and a reboot, clearing its data gave root to the ADB shell at once.
 - On SM-R860 with One UI 6 (`R860XXU1IYI1`, kernel 4.19.151; that set was removed in commit `07f2922`) the Magisk patch ran from the ADB shell with `boot_patch.sh` and the binaries from the APK (`BOOTMODE=false`). No tap on the watch is needed.
+- On SM-R895F LTE with One UI 8 (`R895FXXS2JZG3`, kernel `5.15.180-33003255-abR895FXXS2JZG3`), `bin/oneui8-r895/dfroot_w4.ko` loaded cleanly, flashed `magisk-boot.img` (`37,748,736` bytes with `SHA256_RSA4096` AVB footer), and booted into One UI 8 after a recovery factory reset.
 
 ## Pitfalls
+
+- `magiskboot repack` on the watch CPU takes ~90–120 seconds to recompress the 37 MB kernel. If Wi-Fi ADB drops or `new-boot.img` is pulled before `boot_patch.sh` exits `0`, the file is truncated and missing the `dtb` region, causing SBOOT `DTT load fail` (blue Download Mode screen). Always run `boot_patch.sh` detached (`nohup`) or verify `new-boot.img` is `37,748,736` bytes and `dtb` is intact before flashing.
+- Flashing an unpadded `magisk-boot.img` (smaller than the 36 MB `boot` partition) with `dd` leaves stale `AVB0`/`AVBf` metadata at the tail of `/dev/block/by-name/boot`, causing SBOOT to reboot after `'The watch isn't running Samsung's official software.'` even after a factory reset. Pad and/or AVB-sign `magisk-boot.img` to the exact `37,748,736`-byte partition size.
 
 - `unlink("/dev/df")` before `O_EXCL` in the shellcode: the mutex does not block the next run.
 - `init_module` called from the init domain fails the `module_load` policy. The permission exists only for `rootfs`. Use `execve` of insmod instead. The v5 shellcode used `init_module` and failed.
