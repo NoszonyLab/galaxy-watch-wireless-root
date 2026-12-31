@@ -1,11 +1,11 @@
 ---
 name: gw4-root
-description: Use when restoring root on a Galaxy Watch 4 SM-R870, SM-R860, or SM-R890 after a clean system install — firmware download, boot.img extraction, Magisk patching, the DirtyFrag v6 exploit chain, factory reset and Magisk setup. Also for debugging exploit, marker, bootstrap and SELinux problems on the watch.
+description: Use when restoring root on a Galaxy Watch 4 SM-R870, SM-R860, SM-R890, or SM-R895F after a clean system install — firmware download, boot.img extraction, Magisk patching, the DirtyFrag v6 exploit chain, factory reset and Magisk setup. Also for debugging exploit, marker, bootstrap and SELinux problems on the watch.
 ---
 
-# Root Galaxy Watch 4 (SM-R870, SM-R860, SM-R890)
+# Root Galaxy Watch 4 (SM-R870, SM-R860, SM-R890, SM-R895F)
 
-Procedure for restoring root after a clean system. Does not flash `boot.img` via NetOdin/Brokkr (Wi-Fi): SVB rejects unsigned boot images. Does not suggest Odin or download mode (project rule). Reference firmware: `R870XXS2JZG3` (SM-R870, kernel `5.15.180-33003255-abR870XXS2JZG3`), `R860XXS2JZG3` (SM-R860, kernel `5.15.180-33003255-abR860XXS2JZG3`), or `R890XXS2JZG3` (SM-R890, kernel `5.15.180-33003255-abR890XXS2JZG3`), Magisk 31.1.
+Procedure for restoring root after a clean system. Does not flash `boot.img` via NetOdin/Brokkr (Wi-Fi): SVB rejects unsigned boot images. Does not suggest Odin or download mode (project rule). Reference firmware: `R870XXS2JZG3` (SM-R870, kernel `5.15.180-33003255-abR870XXS2JZG3`), `R860XXS2JZG3` (SM-R860, kernel `5.15.180-33003255-abR860XXS2JZG3`), `R890XXS2JZG3` (SM-R890, kernel `5.15.180-33003255-abR890XXS2JZG3`), or `R895FXXS2JZG3` (SM-R895F, kernel `5.15.180-33003255-abR895FXXS2JZG3`), Magisk 31.1.
 
 Binaries, sources and documentation are in this repository.
 
@@ -43,6 +43,8 @@ adb push magisk-boot.img /data/local/tmp/magisk-boot.img
 
 `BOOTMODE=false` is needed: in boot mode the script calls `magisk --preinit-device`, which this way of running does not set up. The run ends with `Repack to boot image: [new-boot.img]` and exit code 0. Output lines such as `Failed to patch` are not all errors.
 
+> **Important (timing & verification):** `magiskboot repack` compresses the 37 MB kernel on the watch CPU and takes **~90–120 seconds** to finish after printing `Repack to boot image: [new-boot.img]`. Wait for `boot_patch.sh` to exit `0` (or run it detached with `nohup`) and verify `new-boot.img` is the full partition size (`37,748,736` bytes on SM-R895F) before pulling/flashing. Pulling a half-written `new-boot.img` drops the `dtb` region and triggers `DTT load fail` in SBOOT.
+
 The GUI route still works: Magisk → Install → Patch firmware / image → `boot.img` on the watch, then `adb pull /sdcard/Download/magisk_patched-*.img magisk-boot.img`.
 
 A saved `magisk-boot.img` from the same model and firmware version can be reused. A boot image patched for one watch does not go on the other.
@@ -50,7 +52,7 @@ A saved `magisk-boot.img` from the same model and firmware version can be reused
 ### 2. Uploading the exploit chain
 
 ```sh
-# run from the repository root (SM-R870; use bin/oneui8-r860/ for SM-R860 or bin/oneui8-r890/ for SM-R890)
+# run from the repository root (SM-R870; use bin/oneui8-r860/ for SM-R860, bin/oneui8-r890/ for SM-R890, or bin/oneui8-r895/ for SM-R895F)
 adb push bin/oneui8-r870/dirtyfrag_exploit /data/local/tmp/
 adb push bin/oneui8-r870/df_shellcode.bin  /data/local/tmp/
 adb push bin/oneui8-r870/dfroot_w4.ko      /data/local/tmp/dfroot.ko
